@@ -20,15 +20,18 @@ To create generators, you first must create a plugin folder to store your genera
 	
 **Plugins -** these allow users to customize and add new features to their core application without modifying the original codebase. Within a project, you create a Plugin file, which will hold your generators in a unique location. They are designed to be independent of the core project while also enhancing the project by adding new, unique capabilities that can be utilized.
 	
-eg.) Creating a Plugin for nx generators
+### Creating a Plugin for Nx Generators:
 
 **Format:**
+
+**`nx add @nx/plugin`**
 
 **`nx generate [plugin]:[generator-name] [options]`**
 
 **Example:**
 
 **`nx add @nx/plugin`**
+
 **`nx g @nx/plugin:plugin my-plugin`**
 
 Then you are able to create your own generators, as necessary depending on your project layout.
@@ -43,7 +46,9 @@ You can use the **`nx generate`** command to generate 1.) **Plugin generators**,
 
 1. ### Plugin Generators:
 
-eg.)
+**Plugin Generators -** are tools used for automating the process of creating plugins for a particular existing framework or platform. (For example, you might use plugin generators to create frameworks for Angular applications, React components, or using Express.js to generate a proxy server).
+
+**Examples of Plugin Generator Commands:**
 
 Generating a React Component:
 
