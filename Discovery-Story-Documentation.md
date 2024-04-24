@@ -40,6 +40,8 @@ Then you are able to create your own generators, as necessary depending on your 
 
 ## Generator Types:
 
+**Reference -** (https://nx.dev/features/generate-code)
+
 You can use the **`nx generate`** command to generate 1.) **Plugin generators**, 2.) **Local generators**, and 3.) **Update generators**:
 
 (If you do not have **`nx`** installed globally, it is possible to use **`npx nx generate`**, **`yarn nx generate`**, or **`pnpx nx generate`**). 
@@ -48,30 +50,26 @@ You can use the **`nx generate`** command to generate 1.) **Plugin generators**,
 
 **Plugin Generators -** are tools used for automating the process of creating plugins for a particular existing framework or platform. (For example, you might use plugin generators to create frameworks for Angular applications, React components, or using Express.js to generate a proxy server).
 
-**Nx Plugins Registry:**
+* **Nx Plugins Registry:**
 
 To see a list of available community plugins visit (https://nx.dev/plugin-registry)
 
-**Examples of Plugin Generator Commands:**
+* **Examples of Plugin Generator Commands:**
 
-Generating a React Component:
+-Generating a React Component: **`nx generate @nx/react:component mycmp --project=myapp`**
 
-**`nx generate @nx/react:component mycmp --project=myapp`**
+-Generating a new Angular application: **`nx generate @nx/angular:app myapp`**
 
-Generating a new Angular application:
+-Generating a Node application: **`nx generate @nx/node:app myapp`**
 
-**`nx generate @nx/angular:app myapp`**
-
-Generating a Node application:
-
-**`nx generate @nx/node:app myapp`**
-
-**List of Generator References available specifically for React:**
+* **List of Generator References available specifically for React:**
 
 eg.) To create a React application, library, component, etc.
 (https://nx.dev/nx-api/react/generators)
 
-2. ### Local Generators:
+2. ### Local Generators: 
+
+**Reference**- (https://nx.dev/extending-nx/recipes/local-generators)
 	
 **Local Generators** - Typically refers to creating tools and scripts that generate code or scaffold project structures that are unique to your own project and workspaces. For instance, you could create a Local Generator to automate repetitive coding processes and set up new projects more quickly, using unique customizations that are meant specifically for your project. 
 	
@@ -87,13 +85,35 @@ b.) **Next you can use the CLI to generate your nx generator files, which should
 
 c.) **Now several files should be added to your generator folder:** 1.) **schema.json**, 2.) **schema.d.ts**, 3.) **generator.spec.ts** and 4.) **generator.ts**.
 
-**schema.json -** contains the JSON schema that defines structure and validation rules that make up the generator’s configuration (e.g. **“properties”** such as **“name”**, **“description”**, **“x-prompt”** for questions to prompt a user with when creating the generator, and **“required”** for required entry fields).
+* **schema.json -** contains the JSON schema that defines structure and validation rules that make up the generator’s configuration (e.g. **“properties”** such as **“name”**, **“description”**, **“x-prompt”** for questions to prompt a user with when creating the generator, and **“required”** for required entry fields).
 
-**schema.d.ts -** serves as a TypeScript declaration file (**.d.ts**) that defines the TypeScript type definitions for the generator schema. It specifies the structure and properties of the input options and/or configuration that the generator accepts from users (see the **options** object within the **generator.ts** file). By defining TypeScript types for the schema, this file provides type safety and IDE support during generator configuration (e.g. auto-completion and type checking).
+* **schema.d.ts -** serves as a TypeScript declaration file (**.d.ts**) that defines the TypeScript type definitions for the generator schema. It specifies the structure and properties of the input options and/or configuration that the generator accepts from users (see the **options** object within the **generator.ts** file). By defining TypeScript types for the schema, this file provides type safety and IDE support during generator configuration (e.g. auto-completion and type checking).
 
-**generator.ts -** entry point for the generator. Here you will find a function that performs manipulations on a **tree** object (a virtual representation of the file system), as well as an options object that refers to the **schema.d.ts** file (a TypeScript definition of the **schema.json** file).
+* **generator.ts -** entry point for the generator. Here you will find a function that performs manipulations on a **tree** object (a virtual representation of the file system), as well as an options object that refers to the **schema.d.ts** file (a TypeScript definition of the **schema.json** file).
 
-**generator.spec.ts -** contains unit tests for the generator.
+* **generator.spec.ts -** contains unit tests for the generator.
+
+d.) **In the _generator.ts_ file, you should see the generator function, which can be used to create new libraries:**
+
+**`import { Tree, formatFiles, installPackagesTask } from '@nx/devkit';`**
+
+**`import { libraryGenerator } from '@nx/js';`**
+
+<br>
+
+**`export default async function (tree: Tree, schema: any) {`**
+
+  **`await libraryGenerator(tree, { name: schema.name });`**
+
+  **`await formatFiles(tree);`**
+
+  **`return () => {`**
+
+   **`installPackagesTask(tree);`**
+
+  **`};`**
+
+**`}`**
 
 3. ### Update Generators:
 
