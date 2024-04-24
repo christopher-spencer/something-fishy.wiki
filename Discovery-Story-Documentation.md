@@ -48,6 +48,10 @@ You can use the **`nx generate`** command to generate 1.) **Plugin generators**,
 
 **Plugin Generators -** are tools used for automating the process of creating plugins for a particular existing framework or platform. (For example, you might use plugin generators to create frameworks for Angular applications, React components, or using Express.js to generate a proxy server).
 
+**Nx Plugins Registry:**
+
+To see a list of available community plugins visit (https://nx.dev/plugin-registry)
+
 **Examples of Plugin Generator Commands:**
 
 Generating a React Component:
