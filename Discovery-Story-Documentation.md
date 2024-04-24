@@ -69,7 +69,27 @@ eg.) To create a React application, library, component, etc.
 
 2. ### Local Generators:
 	
+**Local Generators** - Typically refers to creating tools and scripts that generate code or scaffold project structures that are unique to your own project and workspaces. For instance, you could create a Local Generator to automate repetitive coding processes and set up new projects more quickly, using unique customizations that are meant specifically for your project. 
+	
+a.) **If you require a Local Plugin, use Nx to generate one:** 
 
+**`nx add @nx/plugin `**
+
+**`nx g @nx/plugin:plugin my-plugin`**
+
+b.) **Next you can use the CLI to generate your nx generator files, which should be created in the plugin/generators folder:**
+
+**`nx generate @nx/plugin:generator my-generator --project=my-plugin`**
+
+c.) **Now several files should be added to your generator folder:** 1.) **schema.json**, 2.) **schema.d.ts**, 3.) **generator.spec.ts** and 4.) **generator.ts**.
+
+**schema.json -** contains the JSON schema that defines structure and validation rules that make up the generator’s configuration (e.g. **“properties”** such as **“name”**, **“description”**, **“x-prompt”** for questions to prompt a user with when creating the generator, and **“required”** for required entry fields).
+
+**schema.d.ts -** serves as a TypeScript declaration file (**.d.ts**) that defines the TypeScript type definitions for the generator schema. It specifies the structure and properties of the input options and/or configuration that the generator accepts from users (see the **options** object within the **generator.ts** file). By defining TypeScript types for the schema, this file provides type safety and IDE support during generator configuration (e.g. auto-completion and type checking).
+
+**generator.ts -** entry point for the generator. Here you will find a function that performs manipulations on a **tree** object (a virtual representation of the file system), as well as an options object that refers to the **schema.d.ts** file (a TypeScript definition of the **schema.json** file).
+
+**generator.spec.ts -** contains unit tests for the generator.
 
 3. ### Update Generators:
 
