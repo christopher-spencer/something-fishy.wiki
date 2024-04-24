@@ -103,15 +103,15 @@ d.) **In the _generator.ts_ file, you should see the 'Generator Function', which
 
 > **`export default async function (tree: Tree, schema: any) {`**
 
->    **`await libraryGenerator(tree, { name: schema.name });`**
+> > **`await libraryGenerator(tree, { name: schema.name });`**
 
->    **`await formatFiles(tree);`**
+> > **`await formatFiles(tree);`**
 
->    **`return () => {`**
+> > **`return () => {`**
 
-> **`installPackagesTask(tree);`**
+> > > **`installPackagesTask(tree);`**
 
->    **`};`**
+> > **`};`**
 
 > **`}`**
 
@@ -124,9 +124,47 @@ e.) **The 'Generator Function' Details:**
 > > * **‘@nx/js’ -** a JS plugin, including executors and generators for JavaScript and TypeScript projects in an Nx workspace. With **‘@nx/js’**, we can create, build, test, and lint libraries, amongst other things. (For more information checkout **‘@nx/js’** at https://nx.dev/nx-api/js).
 > > > **On Scope:** In npm package names, the **"@"** symbol denotes a scoped package. Scoped packages are a way to group related npm packages under a common namespace, often associated with a particular organization or project. In the case of Nx, the **‘@nx’** scope is used to group all packages related to the Nx ecosystem. This helps to organize and distinguish Nx-related packages from other npm packages.
 
-> 2.) **Exported Function:**
+> 2.) **Exported Function/Function Body:**
+> > * We can use this **'Generator Function'** to invoke other generators. To use the functionality of another generator within our **'Generator Function'**, import the entry point function from said generator and run it against the project's file tree system.
+> > * This means we will be able to perform specific tasks or create new files or scaffold new packages by leveraging the **'Generator Function'**.
+> > * By running an imported generator function against the **tree**, we can trigger that generator's logic and manipulate the file system defined by that generator's implementation.
+> > > * **On Async/Await:** Asynchronous operations, used here, will make the code flow more like procedural code, while enhancing readability and maintainability. 
+> > * Optionally, we will be able to return a callback function. This callback function, if returned, is executed after the changes to the file system are applied. This will provide a way to perform additional tasks or actions as necessary, after the main generator logic is completed.
+>> * In the provided code snippet, the callback function returned is responsible for installing any required packages after the file system manipulations have been performed. This ensures that once the new library from **libraryGenerator** is generated and the new file tree system has been formatted (**Tree**), the required packages are installed.
 
-> 3.) **Function Body:**
+f.) **The 'schema.json' File:**
+
+> **`{`**
+
+> > **`"cli": "nx",`**
+
+> > **`"id": "test",`**
+
+> > **`"type": "object",`**
+
+> > **`"properties": {`**
+
+> > > **`"name": {`**
+
+> > > > **`"type": "string",`**
+
+> > > > **`"description": "Library name",`**
+
+> > > > **`"$default": {`**
+
+> > > > > **`"$source": "argv",`**
+
+> > > > > **`"index": 0`**
+
+> > > > **`}`**
+
+> > > **`}`**
+
+> > **`},`**
+
+> > **`"required": ["name"]`**
+
+> **`}`**
 
 3. ### Update Generators:
 
