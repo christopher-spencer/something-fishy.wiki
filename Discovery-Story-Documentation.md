@@ -122,6 +122,11 @@ e.) **The 'Generator Function' Details:**
 > > * **’@nx/devkit’ -** this library contains utility functions for reading and writing files, updating configuration, and working with Abstract Syntax Trees(ASTs) in Nx projects. (Check out Enumerations, Classes, Interfaces, Type Aliases, Variables and Functions included in the **‘@nx/devkit’** at https://nx.dev/nx-api/devkit/documents/nx_devkit).
 > > * The **libraryGenerator** is also imported from the **‘@nx/js’** plugin, and, as the name implies, is responsible for generating new libraries within the Nx workspace.
 > > * **‘@nx/js’ -** a JS plugin, including executors and generators for JavaScript and TypeScript projects in an Nx workspace. With **‘@nx/js’**, we can create, build, test, and lint libraries, amongst other things. (For more information checkout **‘@nx/js’** at https://nx.dev/nx-api/js).
+> > > **On Scope:** In npm package names, the **"@"** symbol denotes a scoped package. Scoped packages are a way to group related npm packages under a common namespace, often associated with a particular organization or project. In the case of Nx, the **‘@nx’** scope is used to group all packages related to the Nx ecosystem. This helps to organize and distinguish Nx-related packages from other npm packages.
+
+> 2.) **Exported Function:**
+
+> 3.) **Function Body:**
 
 3. ### Update Generators:
 
