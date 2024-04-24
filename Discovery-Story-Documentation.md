@@ -69,9 +69,9 @@ eg.) To create a React application, library, component, etc.
 
 2. ### Local Generators: 
 
-**Reference**- (https://nx.dev/extending-nx/recipes/local-generators)
+**Reference -** (https://nx.dev/extending-nx/recipes/local-generators)
 	
-**Local Generators** - Typically refers to creating tools and scripts that generate code or scaffold project structures that are unique to your own project and workspaces. For instance, you could create a Local Generator to automate repetitive coding processes and set up new projects more quickly, using unique customizations that are meant specifically for your project. 
+**Local Generators -** Typically refers to creating tools and scripts that generate code or scaffold project structures that are unique to your own project and workspaces. For instance, you could create a Local Generator to automate repetitive coding processes and set up new projects more quickly, using unique customizations that are meant specifically for your project. 
 	
 a.) **If you require a Local Plugin, use Nx to generate one:** 
 
@@ -116,6 +116,10 @@ d.) **In the _generator.ts_ file, you should see the generator function, which c
 **`}`**
 
 3. ### Update Generators:
+
+**Reference -** (https://nx.dev/recipes/adopting-nx)
+
+**Update Generators -** (a.k.a. migration or update scripts) **-** used to automate the process of updating and/or moving existing code/data to newer versions. Update generators can analyze your existing code or data, identify differences between the current and target/updated versions, then apply the necessary modifications to the code/data to ensure compatibility.
 
 ***
 
