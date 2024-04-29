@@ -67,6 +67,22 @@ You can use the **`nx generate`** command to generate 1.) **Plugin generators**,
 > > eg.) To create a React application, library, component, etc.
 > > (https://nx.dev/nx-api/react/generators)
 
+> * **Example of Using a Plugin Generator in the **Something Fishy** Project:**
+
+> > 1.) Ran **`yarn install`**. 
+> > > **On 'Yarn'**:
+> > > > Like **`npm`** ("node package manager"), **`yarn`** is a package manager that is widely used with JavaScript. It is a popular choice for managing dependencies in Node.js projects due to its speed, reliability, and features.
+
+> > 2.) Ran **`nvm use 18.18.0`** to update what node version the project was using.
+
+> > 3.) Ran **`yarn add -D ts-jest`** to make sure that ts-jest was installed as a dependency.
+
+> > 4.) Ran **`yarn nx generate @nx/node:application cli - -directory=app`** to generate the **@nx/node** plugin with a package named **cli** that resides within a directory called **app**.
+
+> > 5.) Changed the module value to **`"module": "NodeNext"`** in the **tsconfig.app.json** file.
+
+> > 6.) Removed the **app/cli-e2e** directory that was generated and unnecessary for our project.
+
 2. ### Local Generators: 
 
 > **Reference -** (https://nx.dev/extending-nx/recipes/local-generators)
