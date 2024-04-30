@@ -1,5 +1,3 @@
-# **Nx Generators:**
-
 Generators can be used with Nx to perform a number of tasks that can help build towards automation in our code. For example, Nx Generators can be used to quickly create scaffolded files for different necessary infrastructure in a project and/or update that infrastructure as the project continues and as necessary. Nx Generators can also be used for tasks such as quickly creating components with the CLI for our React repo, or for creating our own Generators to help work towards automating tasks that are specific to our project.
 
 ***
