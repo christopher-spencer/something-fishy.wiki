@@ -1,5 +1,3 @@
-# _Something Fishy_ Product Documentation:
-
 The **Something Fishy** application is a game in which the user plays as a character named Trout Fisherman, a world-renowned fisherman, who is also a fish in a trench coat. The game invites a user to solve a number of text-based scenarios, riddles and word problems. As Trout Fisherman, the player must go fishing for objects and clues in a small (_but miles deep!_) lake. 
 
 Based on the text scenario at hand, a player must choose whether:
